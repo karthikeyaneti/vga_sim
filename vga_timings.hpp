@@ -1,21 +1,21 @@
 #include <array>
 #include <cstdint>
 
-/*
- * Timings found at: http://www.tinyvga.com/vga-timing
- */
+// VGA Timing Resources:
+// http://www.tinyvga.com/vga-timing
+// https://tomverbeure.github.io/video_timings_calculator
 
 // Packed data struct for efficient storage
 struct vga_timing {
 	float    clock_mhz;
 	uint64_t h_active_pixels : 11;
-	uint64_t h_front_porch   :  8;
+	uint64_t h_front_porch   :  7;
 	uint64_t h_sync_pulse    :  8;
 	uint64_t h_back_porch    :  9;
 	uint64_t h_sync_pol      :  1;
 	uint64_t v_active_lines  : 11;
 	uint64_t v_front_porch   :  6;
-	uint64_t v_sync_pulse    :  3;
+	uint64_t v_sync_pulse    :  4;
 	uint64_t v_back_porch    :  6;
 	uint64_t v_sync_pol      :  1;
 	uint64_t frame_cycles() const { return (h_active_pixels + h_front_porch + h_sync_pulse + h_back_porch) * (v_active_lines + v_front_porch + v_sync_pulse + v_back_porch); }
@@ -50,6 +50,7 @@ enum vga_format {
 	VGA_1024_768_75,
 	VGA_1024_768_85,
 	VGA_1152_864_75,
+	VGA_1280_720_60,
 	VGA_1280_960_60,
 	VGA_1280_960_85,
 	VGA_1280_1024_60,
@@ -60,6 +61,7 @@ enum vga_format {
 	VGA_1600_1200_70,
 	VGA_1600_1200_75,
 	VGA_1600_1200_85,
+	VGA_1920_1080_60,
 	VGA_NUM_FORMAT
 };
 
@@ -87,6 +89,7 @@ constexpr std::array<vga_timing, VGA_NUM_FORMAT> vga_timings = {{
 	[ VGA_1024_768_75] = { 78.800, 1024,  16,  96, 176, VGA_SYNC_POS,  768,  1, 3, 28, VGA_SYNC_POS},
 	[ VGA_1024_768_85] = { 94.500, 1024,  48,  96, 208, VGA_SYNC_POS,  768,  1, 3, 36, VGA_SYNC_POS},
 	[ VGA_1152_864_75] = {108.000, 1152,  64, 128, 256, VGA_SYNC_POS,  864,  1, 3, 32, VGA_SYNC_POS},
+	[ VGA_1280_720_60] = { 64.000, 1280,  48,  32,  80, VGA_SYNC_POS,  720,  3, 5, 13, VGA_SYNC_NEG},
 	[ VGA_1280_960_60] = {108.000, 1280,  96, 112, 312, VGA_SYNC_POS,  960,  1, 3, 36, VGA_SYNC_POS},
 	[ VGA_1280_960_85] = {148.500, 1280,  64, 160, 224, VGA_SYNC_POS,  960,  1, 3, 47, VGA_SYNC_POS},
 	[VGA_1280_1024_60] = {108.000, 1280,  48, 112, 248, VGA_SYNC_POS, 1024,  1, 3, 38, VGA_SYNC_POS},
@@ -96,5 +99,6 @@ constexpr std::array<vga_timing, VGA_NUM_FORMAT> vga_timings = {{
 	[VGA_1600_1200_65] = {175.500, 1600,  64, 192, 304, VGA_SYNC_POS, 1200,  1, 3, 46, VGA_SYNC_POS},
 	[VGA_1600_1200_70] = {189.000, 1600,  64, 192, 304, VGA_SYNC_POS, 1200,  1, 3, 46, VGA_SYNC_POS},
 	[VGA_1600_1200_75] = {202.500, 1600,  64, 192, 304, VGA_SYNC_POS, 1200,  1, 3, 46, VGA_SYNC_POS},
-	[VGA_1600_1200_85] = {229.500, 1600,  64, 192, 304, VGA_SYNC_POS, 1200,  1, 3, 46, VGA_SYNC_POS}
+	[VGA_1600_1200_85] = {229.500, 1600,  64, 192, 304, VGA_SYNC_POS, 1200,  1, 3, 46, VGA_SYNC_POS},
+	[VGA_1920_1080_60] = {133.320, 1920,   8,  32,  40, VGA_SYNC_POS, 1080, 17, 8,  6, VGA_SYNC_NEG}
 }};
