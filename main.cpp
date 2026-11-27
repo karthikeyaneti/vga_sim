@@ -14,6 +14,7 @@
 // under the License.
 
 #include <iostream>
+#include <fstream>
 #include <vector>
 #include <cstdint>
 #include <SDL2/SDL.h>
@@ -29,6 +30,29 @@ union VGApinout_t {
 		uint8_t r0 :1; uint8_t g0 :1; uint8_t b0 :1; uint8_t hsync :1;
 	} __attribute__((packed));
 };
+
+static bool copy_gif_file(const char* source_path, const char* destination_path)
+{
+	std::ifstream source(source_path, std::ios::binary);
+	if (!source) {
+		std::cerr << "Unable to open GIF for copying: " << source_path << '\n';
+		return false;
+	}
+
+	std::ofstream destination(destination_path, std::ios::binary | std::ios::trunc);
+	if (!destination) {
+		std::cerr << "Unable to create GIF copy: " << destination_path << '\n';
+		return false;
+	}
+
+	destination << source.rdbuf();
+	destination.flush();
+	if (!destination) {
+		std::cerr << "Failed while copying GIF to: " << destination_path << '\n';
+		return false;
+	}
+	return true;
+}
 
 int main(int argc, char **argv)
 {
@@ -181,7 +205,21 @@ int main(int argc, char **argv)
 
 	}
 
-	if (gif) GifEnd(&g);
+	bool gif_ok = true;
+	if (gif) {
+		gif_ok = GifEnd(&g);
+		if (!gif_ok) {
+			std::cerr << "Failed to finish output.gif\n";
+		} else {
+			char answer = '\0';
+			std::cout << "Copy output.gif to ../docs/images/output.gif? [y/N]: " << std::flush;
+			if (std::cin >> answer && (answer == 'y' || answer == 'Y')) {
+				gif_ok = copy_gif_file("output.gif", "../docs/images/output.gif");
+			} else {
+				std::cout << "Keeping the existing docs GIF unchanged.\n";
+			}
+		}
+	}
 
 	top->final();
 	delete top;
@@ -189,4 +227,5 @@ int main(int argc, char **argv)
 	SDL_DestroyRenderer(r);
 	SDL_DestroyWindow(w);
 	SDL_Quit();
+	return gif_ok ? 0 : 1;
 }
