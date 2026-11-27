@@ -113,14 +113,14 @@ int main(int argc, char **argv)
 		static bool rst_init = false;
 		if (!rst_init) { rst_n = rst_init = true; } // reset on first clock cycle
 		uint8_t ui_in = 0;
-		ui_in |= k[SDL_SCANCODE_0] << 0;
-		ui_in |= k[SDL_SCANCODE_1] << 1;
-		ui_in |= k[SDL_SCANCODE_2] << 2;
-		ui_in |= k[SDL_SCANCODE_3] << 3;
-		ui_in |= k[SDL_SCANCODE_4] << 4;
-		ui_in |= k[SDL_SCANCODE_5] << 5;
-		ui_in |= k[SDL_SCANCODE_6] << 6;
-		ui_in |= k[SDL_SCANCODE_7] << 7;
+		ui_in |= (k[SDL_SCANCODE_0] || k[SDL_SCANCODE_KP_0]) << 0;
+		ui_in |= (k[SDL_SCANCODE_1] || k[SDL_SCANCODE_KP_1]) << 1;
+		ui_in |= (k[SDL_SCANCODE_2] || k[SDL_SCANCODE_KP_2]) << 2;
+		ui_in |= (k[SDL_SCANCODE_3] || k[SDL_SCANCODE_KP_3]) << 3;
+		ui_in |= (k[SDL_SCANCODE_4] || k[SDL_SCANCODE_KP_4]) << 4;
+		ui_in |= (k[SDL_SCANCODE_5] || k[SDL_SCANCODE_KP_5]) << 5;
+		ui_in |= (k[SDL_SCANCODE_6] || k[SDL_SCANCODE_KP_6]) << 6;
+		ui_in |= (k[SDL_SCANCODE_7] || k[SDL_SCANCODE_KP_7]) << 7;
 
 		static int hnum = 0;
 		static int vnum = 0;
